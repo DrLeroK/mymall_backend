@@ -137,6 +137,9 @@ export class ProductController {
       // Remove duplicates and empty strings
       imageUrls = Array.from(new Set(imageUrls.map((u) => String(u || '').trim()).filter(Boolean)));
 
+      // Re-host any external image URLs to local storage or Cloudflare R2
+      imageUrls = await StorageService.rehostMultipleExternalUrls(imageUrls, "products");
+
       const parsedVariants = typeof variants === "string" ? JSON.parse(variants) : variants;
 
       const product = await ProductService.createProduct(storeId, {
@@ -220,6 +223,7 @@ export class ProductController {
 
       if (newImageUrls) {
         newImageUrls = Array.from(new Set(newImageUrls.map((u) => String(u || '').trim()).filter(Boolean)));
+        newImageUrls = await StorageService.rehostMultipleExternalUrls(newImageUrls, "products");
       }
 
       const parsedVariants = variants ? (typeof variants === "string" ? JSON.parse(variants) : variants) : undefined;

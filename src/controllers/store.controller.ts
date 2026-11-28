@@ -42,9 +42,13 @@ export class StoreController {
       let bannerUrl = req.body.bannerUrl || null;
       if (files?.logo && files.logo.length > 0) {
         logoUrl = await StorageService.uploadFile(files.logo[0], 'branding');
+      } else if (logoUrl) {
+        logoUrl = await StorageService.rehostExternalUrl(logoUrl, 'branding');
       }
       if (files?.banner && files.banner.length > 0) {
         bannerUrl = await StorageService.uploadFile(files.banner[0], 'branding');
+      } else if (bannerUrl) {
+        bannerUrl = await StorageService.rehostExternalUrl(bannerUrl, 'branding');
       }
 
       const store = await StoreService.createStore(ownerId, {
@@ -124,9 +128,13 @@ export class StoreController {
       let bannerUrl: string | undefined = req.body.bannerUrl !== undefined ? req.body.bannerUrl : undefined;
       if (files?.logo && files.logo.length > 0) {
         logoUrl = await StorageService.uploadFile(files.logo[0], 'branding');
+      } else if (logoUrl) {
+        logoUrl = await StorageService.rehostExternalUrl(logoUrl, 'branding');
       }
       if (files?.banner && files.banner.length > 0) {
         bannerUrl = await StorageService.uploadFile(files.banner[0], 'branding');
+      } else if (bannerUrl) {
+        bannerUrl = await StorageService.rehostExternalUrl(bannerUrl, 'branding');
       }
 
       const updatedStore = await StoreService.updateStoreSettings(storeId, req.user!.id, req.user!.role, {

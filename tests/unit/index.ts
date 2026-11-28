@@ -6,6 +6,7 @@ import { runStoreServiceUnitTests } from './store_service.unit.test';
 import { runProductServiceUnitTests } from './product_service.unit.test';
 import { runNotificationServiceUnitTests } from './notification_service.unit.test';
 import { runTenantGuardUnitTests } from './tenant_guard.unit.test';
+import { runImageRehostUnitTests } from './image_rehost.unit.test';
 
 async function main() {
   console.log('=============================================================');
@@ -24,6 +25,7 @@ async function main() {
     { name: 'Product Service Logic', fn: runProductServiceUnitTests },
     { name: 'Notification Service', fn: runNotificationServiceUnitTests },
     { name: 'Tenant Guard & RLS', fn: runTenantGuardUnitTests },
+    { name: 'External Image Re-hosting & SSRF', fn: runImageRehostUnitTests },
   ];
 
   for (const suite of suites) {
